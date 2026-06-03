@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NEUVI · Unban & Ban WhatsApp | Donghua Realm</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Oriental & Modern vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0718, #03010a);
+            font-family: 'Poppins', sans-serif;
+            color: #eef5ff;
+            padding: 1.5rem;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Donghua decorative elements */
+        .dragon-veil {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url('https://c.termai.cc/v196/6gK8h.mp4');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            filter: blur(1px) brightness(0.7);
+        }
+
+        /* Video thumbnail fallback as img? but we use mp4 as bg effect */
+        .video-bg-thumb {
+            display: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* LOGIN PANEL (AWAL) */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .login-card {
+            background: rgba(15, 25, 45, 0.9);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            border-radius: 2rem;
+            padding: 2rem 2.2rem;
+            width: 90%;
+            max-width: 440px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 180, 60, 0.2);
+            text-align: center;
+        }
+
+        .login-card h2 {
+            font-family: 'Orbitron', monospace;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FF8C42);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .login-card p {
+            font-size: 0.85rem;
+            margin-bottom: 1.8rem;
+            color: #b9cdff;
+        }
+
+        .login-input {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #ffb347;
+            border-radius: 3rem;
+            padding: 0.9rem 1.2rem;
+            width: 100%;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: white;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .login-input:focus {
+            border-color: #ffd966;
+            box-shadow: 0 0 8px #ffb347;
+        }
+
+        .login-btn {
+            background: linear-gradient(95deg, #e6a017, #c97e2a);
+            border: none;
+            padding: 0.8rem;
+            width: 100%;
+            border-radius: 3rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #120f1f;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(95deg, #ffb347, #ff9124);
+            transform: scale(0.98);
+            box-shadow: 0 0 12px #f0a500;
+        }
+
+        .channel-link {
+            margin-top: 1.2rem;
+            font-size: 0.8rem;
+        }
+
+        .channel-link a {
+            color: #ffb85e;
+            text-decoration: none;
+            border-bottom: 1px dashed;
+        }
+
+        .error-msg {
+            color: #ff8866;
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        /* MAIN APP (setelah login sukses) */
+        .app-main {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .nevi-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFDD99, #FFAA33, #FF6600);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(255,100,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .sub {
+            border-left: 3px solid #f0a500;
+            padding-left: 1rem;
+            margin-top: 0.2rem;
+            color: #ccddee;
+        }
+
+        .grid-2col {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(10, 18, 30, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 180, 70, 0.5);
+            padding: 1.5rem;
+            transition: transform 0.2s;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ffad42;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #f0a500;
+            padding-left: 15px;
+        }
+
+        .card h3 i {
+            color: #ffaa33;
+        }
+
+        textarea, input {
+            width: 100%;
+            background: #0c1222;
+            border: 1px solid #2a3455;
+            border-radius: 1.2rem;
+            padding: 0.8rem 1rem;
+            margin: 10px 0;
+            color: white;
+            font-family: 'Poppins', monospace;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #ffaa44;
+            outline: none;
+        }
+
+        .btn-send {
+            background: linear-gradient(95deg, #d48d2b, #b45f1b);
+            border: none;
+            padding: 0.8rem;
+            width: 100%;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #0f0b1a;
+            font-weight: 600;
+        }
+
+        .btn-send:hover {
+            background: #f5a623;
+            box-shadow: 0 0 10px #ffaa44;
+        }
+
+        .info-tag {
+            background: #1e2a3a;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin: 0.4rem 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.75rem;
+            color: #7799cc;
+        }
+
+        .status-msg {
+            background: #0b1422aa;
+            border-radius: 14px;
+            padding: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .nevi-title {
+                font-size: 2rem;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dragon-veil"></div>
+
+<!-- LOGIN MODAL -->
+<div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+        <h2>✦ NEUVI ADMIN ✦</h2>
+        <p>Unban & Ban System · Donghua Division</p>
+        <input type="text" id="loginUser" class="login-input" placeholder="Username" autocomplete="off">
+        <input type="password" id="loginPass" class="login-input" placeholder="Password">
+        <button id="doLoginBtn" class="login-btn"><i class="fas fa-key"></i> ENTER REALM</button>
+        <div class="channel-link">
+            <i class="fab fa-whatsapp"></i>  bergabung channel: <a href="https://whatsapp.com/channel/0029VbC3N8930LKHZ8kAVC43" target="_blank">Klik Bergabung</a>
+        </div>
+        <div id="loginError" class="error-msg"></div>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="appContainer" class="app-main container">
+    <header>
+        <div class="nevi-title">NEUVI :: UNBAN & BAN</div>
+        <div class="sub"><i class="fas fa-dragon"></i> Divine Order · WhatsApp Protection · Donghua Essence</div>
+    </header>
+
+    <div class="grid-2col">
+        <!-- KIRI: UNBAN SECTION (2 teks opsional + email) -->
+        <div class="card">
+            <h3><i class="fas fa-hand-peace"></i> Unban Request</h3>
+            <div class="info-tag"><i class="fas fa-envelope"></i> Kirim ke: support@whatsapp.com & support@support.whatsapp.com</div>
+            <div style="margin: 10px 0;">
+                <label style="font-weight:500;">Pilih tipe Unban:</label>
+                <select id="unbanType" style="background:#0c1222; color:white; border-radius:20px; padding:8px; width:100%; margin:6px 0;">
+                    <option value="spam">📩 Unban karena Spam (Gen Halilintar)</option>
+                    <option value="permanen">⚡ Unban Permanen / Banding</option>
+                </select>
+            </div>
+            <div id="dynamicUnbanText">
+                <!-- akan diisi dynamic via JS -->
+                <textarea id="unbanMessage" rows="9" readonly style="background:#111a2a; cursor:default;"></textarea>
+            </div>
+            <input type="text" id="userNumber" placeholder="Nomor WhatsApp ANDA (opsional untuk Unban)" style="margin-top:5px;">
+            <div style="display: flex; gap: 10px; margin-top: 5px;">
+                <input type="text" id="extraName" placeholder="Nama Anda (cth: Siti Fatimah)">
+            </div>
+            <button id="sendUnbanBtn" class="btn-send"><i class="fas fa-paper-plane"></i> Kirim Unban ke Email Tujuan</button>
+            <div id="unbanStatus" class="status-msg"></div>
+        </div>
+
+        <!-- KANAN: BAN WA (BAN WA) -->
+        <div class="card">
+            <h3><i class="fas fa-gavel"></i> Ban Akun Penipu</h3>
+            <div class="info-tag"><i class="fas fa-shield-alt"></i> Laporkan penyalahgunaan data & penipuan</div>
+            <textarea id="banTemplate" readonly rows="8" style="background:#111a2a; cursor:default;"></textarea>
+            <input type="text" id="scammerNumber" placeholder="Nomor WhatsApp Penipu (wajib)" style="margin-top:8px;">
+            <input type="text" id="reporterName" placeholder="Nama Pelapor (Anda)">
+            <button id="sendBanBtn" class="btn-send"><i class="fas fa-ban"></i> Kirim Laporan BAN ke Email</button>
+            <div id="banStatus" class="status-msg"></div>
+            <div class="info-tag" style="margin-top: 12px;"><i class="fas fa-database"></i> Email tujuan: support@whatsapp.com & support@support.whatsapp.com</div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fas fa-magic"></i> NEUVI · Unban & Ban Assistance | Pastikan sudah bergabung channel WhatsApp resmi <i class="fab fa-whatsapp"></i> | Login terproteksi
+    </footer>
+</div>
+
+<script>
+    // ---------- LOGIN ----------
+    const VALID_USER = "NEUVI";
+    const VALID_PASS = "DEV";
+    const REQUIRED_CHANNEL_URL = "https://whatsapp.com/channel/0029VbC3N8930LKHZ8kAVC43";
+
+    const loginOverlay = document.getElementById('loginOverlay');
+    const appContainer = document.getElementById('appContainer');
+    const loginUser = document.getElementById('loginUser');
+    const loginPass = document.getElementById('loginPass');
+    const doLoginBtn = document.getElementById('doLoginBtn');
+    const loginErrorSpan = document.getElementById('loginError');
+
+    // Cek session sederhana (localStorage)
+    function checkSession() {
+        const logged = localStorage.getItem('neuviauth');
+        if (logged === 'true') {
+            loginOverlay.style.display = 'none';
+            appContainer.style.display = 'block';
+            initDynamicTexts();
+        } else {
+            loginOverlay.style.display = 'flex';
+            appContainer.style.display = 'none';
+        }
+    }
+
+    doLoginBtn.addEventListener('click', () => {
+        const user = loginUser.value.trim();
+        const pass = loginPass.value.trim();
+        if (user === VALID_USER && pass === VALID_PASS) {
+            // popup konfirmasi join channel (tapi tidak memaksa, hanya pengingat etis)
+            const confirmJoin = confirm("Pastikan Anda sudah bergabung dengan channel WhatsApp:\n" + REQUIRED_CHANNEL_URL + "\n\nKlik OK jika sudah bergabung (sesuai aturan).");
+            if (confirmJoin) {
+                localStorage.setItem('neuviauth', 'true');
+                loginOverlay.style.display = 'none';
+                appContainer.style.display = 'block';
+                initDynamicTexts();
+                loginErrorSpan.innerText = '';
+            } else {
+                loginErrorSpan.innerText = '❌ Anda harus bergabung ke channel WhatsApp terlebih dahulu!';
+            }
+        } else {
+            loginErrorSpan.innerText = 'Username atau password salah. Akses ditolak.';
+        }
+    });
+
+    // ---- Teks dinamis unban template ----
+    function getUnbanTextByType(type, userName, userPhone) {
+        const nameDefault = userName || "Siti Fatimah Halilintar";
+        const phoneDefault = userPhone || "[Nomor WhatsApp Anda]";
+        if (type === 'spam') {
+            return `Assalamu'alaikum warohmatulohi wabarakatuh.
+
+Yang terhormat Pemilik Whatsapp
+Dan yang saya hormati Tim Whatsapp.
+
+Saya ( ${nameDefault} ) Dari keluarga ( Gen halilintar ), Saya mempunyai kendala tentang akun Whatsapp saya, Akun Whatsapp saya terkena nonaktifkan, Whatsapp memberi saya penyebab akun Whatsapp terkena nonaktifkan, Yaitu spam, Mungkin Whatsapp mengira saya spam, Tetapi sebenarnya saya terlalu sering membalas endors, Dan mungkin Tim Whatsapp mengira saya spam.
+
+Dengan ini saya ingin meminta pemilik Whatsapp untuk membuka nonaktifkan akun Whatsapp saya.
+
+Nomor WhatsApp: ${phoneDefault}
+
+Wassalammualaikum warohmatulohi wabarakatuh.`;
+        } else {
+            // unban permanen
+            return `Subjek: Permohonan Peninjauan Kembali Akun WhatsApp yang Diblokir Permanen
+
+Yth. Tim Dukungan WhatsApp,
+
+Saya ingin mengajukan permohonan peninjauan kembali terhadap akun WhatsApp saya yang telah diblokir permanen.
+
+Nomor WhatsApp: ${phoneDefault}
+
+Akun tersebut sangat penting bagi saya karena digunakan untuk berkomunikasi dengan keluarga, teman, serta keperluan pekerjaan dan aktivitas sehari-hari. Saya memahami bahwa WhatsApp memiliki aturan dan kebijakan yang harus dipatuhi oleh seluruh pengguna.
+
+Apabila terdapat aktivitas pada akun saya yang dianggap melanggar ketentuan, saya mohon maaf dan berjanji untuk lebih berhati-hati dalam menggunakan layanan WhatsApp di masa mendatang. Saya juga bersedia mematuhi seluruh Ketentuan Layanan dan Kebijakan WhatsApp.
+
+Dengan hormat, saya memohon agar tim WhatsApp dapat meninjau kembali keputusan pemblokiran permanen pada akun saya. Saya sangat berharap akun tersebut dapat dipulihkan karena memiliki banyak kontak dan riwayat komunikasi yang penting bagi saya.
+
+Terima kasih atas waktu dan perhatian yang diberikan. Saya menunggu kabar serta hasil peninjauan dari tim WhatsApp.
+
+Hormat saya,
+${nameDefault}
+${phoneDefault}`;
+        }
+    }
+
+    // generate template BAN
+    function getBanText(scammerNum, reporter) {
+        const scam = scammerNum || "[Nomor WhatsApp Penipu]";
+        const namaPelapor = reporter || "[Nama Lengkap Anda]";
+        return `Perihal: Permohonan Pemblokiran Nomor WhatsApp yang Digunakan untuk Penipuan
+
+Kepada Yth.,
+
+Saya mengajukan laporan dan permohonan pemblokiran terhadap nomor WhatsApp yang diduga digunakan untuk melakukan tindak penipuan dan penyalahgunaan data pribadi.
+
+Nomor yang dilaporkan: ${scam}
+
+Kronologi:
+
+Saya dan beberapa orang lainnya, termasuk teman saya, menjadi korban dari orang yang menggunakan nomor tersebut. Pelaku mengaku ingin memberikan bantuan dan kemudian meminta foto Kartu Keluarga (KK) serta Kartu Tanda Penduduk (KTP).
+
+Setelah data tersebut diberikan, pelaku diduga menyalahgunakannya untuk mengajukan pinjaman online tanpa izin. Akibat tindakan tersebut, saya mengalami kerugian finansial yang sangat besar dan menerima tagihan atas pinjaman yang tidak pernah saya ajukan sendiri.
+
+Saya memohon agar nomor WhatsApp tersebut segera ditinjau dan diblokir untuk mencegah jatuhnya korban lain. Saya juga bersedia memberikan bukti pendukung berupa tangkapan layar percakapan, bukti transaksi, dan dokumen lain yang diperlukan untuk proses investigasi.
+
+Atas perhatian dan bantuannya, saya ucapkan terima kasih.
+
+Hormat saya,
+${namaPelapor}`;
+    }
+
+    // update textarea unban ketika type berubah atau input nama/nomor berubah
+    function updateUnbanPreview() {
+        const type = document.getElementById('unbanType').value;
+        let userName = document.getElementById('extraName').value.trim();
+        let userPhone = document.getElementById('userNumber').value.trim();
+        if (userName === "") userName = "Siti Fatimah Halilintar";
+        if (userPhone === "") userPhone = "[Nomor WhatsApp Anda]";
+        const newMsg = getUnbanTextByType(type, userName, userPhone);
+        const textarea = document.getElementById('unbanMessage');
+        if (textarea) textarea.value = newMsg;
+    }
+
+    function updateBanPreview() {
+        const scammer = document.getElementById('scammerNumber').value.trim();
+        const reporter = document.getElementById('reporterName').value.trim();
+        const banTextarea = document.getElementById('banTemplate');
+        if (banTextarea) {
+            banTextarea.value = getBanText(scammer, reporter);
+        }
+    }
+
+    // init event listeners untuk preview dinamis
+    function initDynamicTexts() {
+        const unbanTypeSelect = document.getElementById('unbanType');
+        const extraName = document.getElementById('extraName');
+        const userNumber = document.getElementById('userNumber');
+        const scammerInput = document.getElementById('scammerNumber');
+        const reporterInput = document.getElementById('reporterName');
+
+        if (unbanTypeSelect) unbanTypeSelect.addEventListener('change', () => updateUnbanPreview());
+        if (extraName) extraName.addEventListener('input', () => updateUnbanPreview());
+        if (userNumber) userNumber.addEventListener('input', () => updateUnbanPreview());
+        if (scammerInput) scammerInput.addEventListener('input', () => updateBanPreview());
+        if (reporterInput) reporterInput.addEventListener('input', () => updateBanPreview());
+
+        updateUnbanPreview();
+        updateBanPreview();
+    }
+
+    // Fungsi Kirim Email (simulasi mailto, membuka client email default dengan subject, body, dan tujuan)
+    function sendEmail(toEmails, subject, body) {
+        // toEmails array misal ["support@whatsapp.com","support@support.whatsapp.com"]
+        const recipients = toEmails.join(',');
+        const mailtoLink = `mailto:${recipients}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = mailtoLink;
+        return true;
+    }
+
+    // Unban Handler
+    document.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'sendUnbanBtn') {
+            const unbanMsg = document.getElementById('unbanMessage').value;
+            if (!unbanMsg.trim()) {
+                document.getElementById('unbanStatus').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Pesan kosong!';
+                return;
+            }
+            const subject = "Permohonan Unban / Aktivasi Akun WhatsApp - NEUVI";
+            const recipients = ["support@whatsapp.com", "support@support.whatsapp.com"];
+            sendEmail(recipients, subject, unbanMsg);
+            document.getElementById('unbanStatus').innerHTML = '<i class="fas fa-check-circle"></i> Email client terbuka! Kirimkan pesan Unban Anda.';
+            setTimeout(() => {
+                document.getElementById('unbanStatus').innerHTML = '';
+            }, 4000);
+        }
+
+        if (e.target && e.target.id === 'sendBanBtn') {
+            const banMsg = document.getElementById('banTemplate').value;
+            if (!banMsg.trim()) {
+                document.getElementById('banStatus').innerHTML = '<i class="fas fa-exclamation-triangle"></i> Lengkapi template ban!';
+                return;
+            }
+            const scamNum = document.getElementById('scammerNumber').value.trim();
+            if (!scamNum) {
+                document.getElementById('banStatus').innerHTML = '<i class="fas fa-times-circle"></i> Masukkan nomor WhatsApp penipu terlebih dahulu!';
+                return;
+            }
+            const subject = "Laporan Penipuan & Permohonan Blokir Akun WhatsApp";
+            const recipients = ["support@whatsapp.com", "support@support.whatsapp.com"];
+            sendEmail(recipients, subject, banMsg);
+            document.getElementById('banStatus').innerHTML = '<i class="fas fa-paper-plane"></i> Buka email client, kirim laporan BAN. Terima kasih sudah melapor!';
+            setTimeout(() => {
+                document.getElementById('banStatus').innerHTML = '';
+            }, 4000);
+        }
+    });
+
+    // jika sudah login sebelumnya reload page
+    window.addEventListener('load', () => {
+        checkSession();
+    });
+</script>
+</body>
+</html>
